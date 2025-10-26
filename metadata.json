@@ -1,0 +1,5 @@
+{
+  "name": "SmoothLens AI",
+  "description": "An AI-powered photo editing application that allows users to retouch and edit images using simple text prompts. Upload a photo, describe your desired changes like 'smooth the skin' or 'add a retro filter', and let Gemini generate a professional-quality result.",
+  "requestFramePermissions": []
+}

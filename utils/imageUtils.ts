@@ -1,0 +1,22 @@
+
+import type { Part } from '@google/genai';
+
+export const fileToGenerativePart = async (file: File): Promise<Part> => {
+  const base64EncodedDataPromise = new Promise<string>((resolve) => {
+    const reader = new FileReader();
+    reader.onloadend = () => {
+      const dataUrl = reader.result as string;
+      // The Gemini API expects only the Base64 data, not the data URL prefix.
+      const base64Data = dataUrl.split(',')[1];
+      resolve(base64Data);
+    };
+    reader.readAsDataURL(file);
+  });
+
+  return {
+    inlineData: {
+      data: await base64EncodedDataPromise,
+      mimeType: file.type,
+    },
+  };
+};
